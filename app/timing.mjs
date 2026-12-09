@@ -1,7 +1,9 @@
 ﻿export const REVEAL_SECONDS = 4;
-export function createTimeline(teams, duration) {
-  const offsets = Object.fromEntries(teams.map((team, index) => [team.id, index * REVEAL_SECONDS]));
-  return { offsets, totalDuration: duration + Math.max(0, teams.length - 1) * REVEAL_SECONDS };
+export function createTimeline(teams, duration, revealDurations = {}) {
+  let next = 0;
+  const offsets = {};
+  for (const team of teams) { offsets[team.id] = next; next += Math.max(REVEAL_SECONDS, revealDurations[team.id] || REVEAL_SECONDS); }
+  return { offsets, revealDurations, totalDuration: duration + (teams.length ? offsets[teams[teams.length - 1].id] : 0) };
 }
 export function teamTiming(session, teamId, elapsed) {
   const schedule = session.schedules?.[teamId] || [];
@@ -18,6 +20,6 @@ export function teamTiming(session, teamId, elapsed) {
 export function currentReveal(session, elapsed) {
   if (!session.offsets) return null;
   const entries = Object.entries(session.offsets).sort((a,b) => a[1] - b[1]);
-  const current = [...entries].reverse().find(([, offset]) => elapsed >= offset && elapsed < offset + REVEAL_SECONDS);
+  const current = [...entries].reverse().find(([id, offset]) => elapsed >= offset && elapsed < offset + (session.revealDurations?.[id] || REVEAL_SECONDS));
   return current?.[0] ?? null;
 }

@@ -11,3 +11,7 @@ test('staggered teams receive the full challenge and equal turns', () => {
  assert.equal(teamTiming(s,'b',1800).finished,false);assert.equal(teamTiming(s,'b',1804).finished,true);
 });
 test('existing sessions without offsets retain their timing',()=>{const s={duration:60,schedules:{a:['one','two']}};assert.equal(teamTiming(s,'a',30).studentId,'two');assert.equal(currentReveal(s,0),null)});
+test('a long fallback clip extends only that reveal and preserves each team duration',()=>{
+ const teams=[{id:'a'},{id:'b'},{id:'c'}];const timeline=createTimeline(teams,60,{a:9,b:4,c:4});const s={duration:60,...timeline,schedules:{a:['x','y'],b:['z','w'],c:['v','u']}};
+ assert.equal(timeline.offsets.b,9);assert.equal(timeline.offsets.c,13);assert.equal(timeline.totalDuration,73);assert.equal(currentReveal(s,8),'a');assert.equal(currentReveal(s,9),'b');assert.equal(teamTiming(s,'b',68).finished,false);assert.equal(teamTiming(s,'b',69).finished,true);
+});
