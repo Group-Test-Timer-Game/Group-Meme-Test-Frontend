@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Play, Pause, RotateCcw, Users, Timer, Sparkles, Settings2, Upload, X, Pencil, Trash2, ChevronRight, Zap, Check, Clock3 } from 'lucide-react';
 
-const API_URL = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000').replace(/\/$/, '');
+const API_URL = 'https://api.hextorq.tech/game';
 const colors = ['#a9ed61','#ffb5d1','#b7a3ff','#ffcf78','#7dded4','#ff977f'];
 const faces = ['??','??','??','??','??','??','??','??','??','??','??','??','??','??','??','??'];
 const demoStudents = ['Alex Morgan','Sam Parker','Jordan Lee','Taylor Kim','Casey Brooks','Riley Chen','Avery Patel','Jamie Wilson','Morgan Davis','Quinn Adams','Skyler James','Drew Miller'].map((name,i)=>({id:`s${i}`,name,face:faces[i]}));
