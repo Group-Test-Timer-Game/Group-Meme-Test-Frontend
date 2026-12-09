@@ -1,4 +1,4 @@
-# TurnLab frontend
+# M. Sc Data Science App Development Game
 
 A classroom challenge timer built with Next.js. The Express/PostgreSQL service lives in the separate Group-Meme-Test-Backend repository.
 
